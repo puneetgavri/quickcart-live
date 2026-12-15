@@ -14,7 +14,9 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: greetings
-              run: echo ", ${{ github.event.inputs.name }}"
+              env:
+                NAME: ${{ inputs.name }}
+              run: echo "Hello $NAME"
             - name: bye
               run: echo "bye"
     newjob:
