@@ -14,6 +14,7 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: greetings
+              if: github.event_name == 'workflow_dispatch'
               env:
                 NAME: ${{ inputs.name }}
               run: echo "Hello $NAME"
