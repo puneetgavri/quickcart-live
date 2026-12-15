@@ -1,13 +1,20 @@
 name: Hello
 
-on: push
+on: 
+  push:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: 'Your name'
+        required: true
+        default: 'World'
 
 jobs:
     say-hello:
         runs-on: ubuntu-latest
         steps:
             - name: greetings
-              run: echo "HELLO"
+              run: echo ", ${{ github.event.inputs.name }}"
             - name: bye
               run: echo "bye"
     newjob:
